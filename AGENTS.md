@@ -8,7 +8,7 @@
 ---
 
 ## 1. Паспорт тома и источники правды
-* **Current project version:** `0.1.0`
+* **Current project version:** `0.9.0`
 * **Том серии:** Том 1. Go и первый бэкенд: путь с нуля (`go-textbook-v2-vol1`)
 * **Входные требования:** Базовое умение написать простую программу на любом языке (переменная, цикл, условие, функция). Знание Go не требуется.
 * **Целевая версия Go:** `Go 1.22–1.24` (`go 1.24` в `project/go.mod`)
@@ -17,7 +17,7 @@
   - `engine/` — вендорная копия `html-textbook-engine` (**вручную не редактировать**; обновляется через `python3 -m engine.sync --from /home/ut/work/html-textbook-engine`).
   - `book.toml`, `book/` — настройки, хуки, стили и инструменты этого тома.
   - `dist/` — локальный сборочный артефакт (в `.gitignore`, вручную не правится).
-  - - **`project/`:** компилируемый пошаговый сквозной проект тома (BookmarkFlow — консольный менеджер закладок, вырастающий в HTTP-сервис на файлах/JSON), целевая версия `go 1.24`, проверяется `go test ./...` в CI.
+  - **`project/`:** компилируемый пошаговый сквозной проект тома (BookmarkFlow — консольный менеджер закладок, вырастающий в HTTP-сервис на файлах/JSON), целевая версия `go 1.24`, проверяется `go test ./...` в CI.
 * **Общие документы серии (в родительском каталоге `../`):**
   - `../PRINCIPLES.md` — утверждённый контракт принципов серии `go-textbook-v2`.
   - `../MASTER_PLAN.md` — общий план и статус работ по серии.
@@ -50,9 +50,11 @@
 
 ## 3. Команды сборки и проверки
 ```bash
+python3 book/tools/check_prerequisites.py sources
 python3 -m engine.build --all --strict
-python3 -m engine.audit --strict --no-mermaid-runtime
+python3 -m engine.audit --strict --katex-runtime       # локально (нужен Firefox)
+python3 -m engine.audit --strict --no-mermaid-runtime  # базовый аудит (как в CI)
 ```
 ```bash
-(cd project && go test ./...)
+(cd project && go vet ./... && go test -race ./...)
 ```

@@ -208,7 +208,7 @@ def check_sources(sources: Path) -> list[str]:
 
 
 def main() -> int:
-    sources = Path("sources")
+    sources = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("sources")
     if not sources.is_dir():
         print("Каталог sources/ не найден", file=sys.stderr)
         return 1

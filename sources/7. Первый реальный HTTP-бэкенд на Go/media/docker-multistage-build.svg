@@ -51,7 +51,7 @@
 
   <rect x="62" y="216" width="372" height="72" class="box-accent"/>
   <text x="248" y="242" text-anchor="middle" class="mono-blue">RUN CGO_ENABLED=0 GOOS=linux \</text>
-  <text x="248" y="266" text-anchor="middle" class="mono-bold">go build -o /out/bookmarkflow ./cmd/server</text>
+  <text x="248" y="266" text-anchor="middle" class="mono-bold">go build -o /out/bookmarkflow ./cmd/bookmarkflow</text>
 
   <rect x="62" y="304" width="372" height="78" class="box-warm"/>
   <text x="248" y="334" text-anchor="middle" class="mono-orange">Всё лишнее отбрасывается!</text>

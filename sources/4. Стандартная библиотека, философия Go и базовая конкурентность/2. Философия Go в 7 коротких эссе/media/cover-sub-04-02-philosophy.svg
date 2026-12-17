@@ -76,7 +76,7 @@
   <rect x="55" y="355" width="340" height="205" rx="6" class="box"/>
   <text x="225" y="387" text-anchor="middle" class="mono-blue">ЭССЕ 5 · НУЛЕВЫЕ ЗНАЧЕНИЯ</text>
   <text x="225" y="424" text-anchor="middle" class="mono-bold">var buf bytes.Buffer</text>
-  <text x="225" y="452" text-anchor="middle" class="mono-bold">var mu sync.Mutex</text>
+  <text x="225" y="452" text-anchor="middle" class="mono-bold">var b strings.Builder</text>
   <text x="225" y="486" text-anchor="middle" class="label">Структура работает сразу после объявления</text>
   <text x="225" y="508" text-anchor="middle" class="label">без обязательного конструктора.</text>
 

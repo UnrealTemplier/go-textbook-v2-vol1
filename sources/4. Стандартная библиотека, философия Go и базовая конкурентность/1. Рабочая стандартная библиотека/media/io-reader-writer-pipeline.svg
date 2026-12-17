@@ -59,10 +59,10 @@
   <line x1="502" y1="181" x2="542" y2="181" class="line-blue" marker-end="url(#arrowBlue)"/>
 
   <rect x="546" y="106" width="220" height="150" rx="6" class="box-accent"/>
-  <text x="656" y="138" text-anchor="middle" class="mono-blue">Обработка потока</text>
-  <text x="656" y="170" text-anchor="middle" class="mono-bold">bufio.NewScanner(r)</text>
-  <text x="656" y="198" text-anchor="middle" class="mono-bold">json.NewDecoder(r)</text>
-  <text x="656" y="228" text-anchor="middle" class="label">Читает порциями, а не весь файл</text>
+  <text x="656" y="138" text-anchor="middle" class="mono-blue">Буфер / передача</text>
+  <text x="656" y="170" text-anchor="middle" class="mono-bold">bufio.NewReader(r)</text>
+  <text x="656" y="198" text-anchor="middle" class="mono-bold">io.Copy(dst, limited)</text>
+  <text x="656" y="228" text-anchor="middle" class="label">Передаёт байты порциями в Writer</text>
 
   <line x1="766" y1="181" x2="806" y2="181" class="line-blue" marker-end="url(#arrowBlue)"/>
 
@@ -75,7 +75,7 @@
 
   <!-- Bottom note -->
   <rect x="38" y="282" width="964" height="86" rx="6" class="box"/>
-  <text x="58" y="314" class="mono-bold">io.Copy(dst, src) ПЕРЕКАЧИВАЕТ БАЙТЫ НАПРЯМУЮ С ПОСТОЯННЫМ БУФЕРОМ 32 КБ</text>
+  <text x="58" y="314" class="mono-bold">io.Copy(dst, src) КАЧАЕТ ЧЕРЕЗ БУФЕР 32 КБ (ИЛИ НАПРЯМУЮ ЧЕРЕЗ WriterTo / ReaderFrom)</text>
   <text x="58" y="344" class="sub">Функция тестируется с bytes.Buffer в памяти и без изменений работает в продакшене с гигабайтными файлами.</text>
 
 </svg>

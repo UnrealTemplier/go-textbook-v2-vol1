@@ -75,9 +75,9 @@
   <line x1="288" y1="354" x2="348" y2="354" class="line" marker-end="url(#arrow)"/>
 
   <g transform="translate(352, 320)">
-    <rect x="0" y="0" width="110" height="68" class="box-accent"/><text x="55" y="40" text-anchor="middle" class="mono-bold">10 (выход)</text>
+    <rect x="0" y="0" width="110" height="68" class="box"/><text x="55" y="40" text-anchor="middle" class="mono-sm">[ свободно ]</text>
     <rect x="114" y="0" width="110" height="68" class="box-accent"/><text x="169" y="40" text-anchor="middle" class="mono-bold">20</text>
-    <rect x="228" y="0" width="110" height="68" class="box"/><text x="283" y="40" text-anchor="middle" class="mono-sm">[ свободно ]</text>
+    <rect x="228" y="0" width="110" height="68" class="box-accent"/><text x="283" y="40" text-anchor="middle" class="mono-bold">10 (выход)</text>
   </g>
 
   <line x1="696" y1="354" x2="752" y2="354" class="line" marker-end="url(#arrow)"/>
@@ -87,6 +87,6 @@
   <text x="869" y="368" text-anchor="middle" class="label">Блокируется, только если</text>
   <text x="869" y="384" text-anchor="middle" class="mono-blue">буфер пуст (0/3)</text>
 
-  <text x="58" y="414" class="label">Важно: буфер на 1..N спасает горутину от зависания при отмене контекста через select { case ch &lt;- res: case &lt;-ctx.Done(): }.</text>
+  <text x="58" y="414" class="label">Важно: буфер на 1..N спасает отправителя при раннем выходе получателя, а select { case ch &lt;- res: case &lt;-ctx.Done(): } — при отмене контекста.</text>
 
 </svg>

@@ -87,7 +87,8 @@ func (a *App) Add(title, rawURL string) (int, error) {
 	if cleanTitle == "" {
 		return 0, ErrEmptyTitle
 	}
-	if !strings.HasPrefix(cleanURL, "http://") && !strings.HasPrefix(cleanURL, "https://") {
+	lower := strings.ToLower(cleanURL)
+	if !strings.HasPrefix(lower, "http://") && !strings.HasPrefix(lower, "https://") {
 		return 0, fmt.Errorf("%w: %q", ErrInvalidURL, cleanURL)
 	}
 	id := a.nextID

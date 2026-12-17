@@ -86,7 +86,7 @@
   <rect x="38" y="298" width="465" height="110" rx="6" class="box-warm"/>
   <text x="58" y="326" class="mono-orange">for i := 0; i &lt; len(s); i++</text>
   <text x="58" y="352" class="mono">Идёт по БАЙТАМ (14 итераций: 0, 1, 2, 3, ...)</text>
-  <text x="58" y="378" class="label">Резка s[0:3] = "GoÐ" — ломает букву 'П' пополам!</text>
+  <text x="58" y="378" class="label">Резка s[0:3] = "Go" — ломает букву 'П' пополам!</text>
 
   <rect x="537" y="298" width="465" height="110" rx="6" class="box-accent"/>
   <text x="557" y="326" class="mono-blue">for i, r := range s</text>

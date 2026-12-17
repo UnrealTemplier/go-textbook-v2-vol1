@@ -66,3 +66,11 @@ func TestAppErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestAppAddCaseInsensitiveScheme(t *testing.T) {
+	app := NewApp()
+	var buf bytes.Buffer
+	if err := app.Execute([]string{"add", "Upper Scheme", "HTTPS://go.dev"}, &buf); err != nil {
+		t.Fatalf("expected case-insensitive scheme to succeed, got: %v", err)
+	}
+}

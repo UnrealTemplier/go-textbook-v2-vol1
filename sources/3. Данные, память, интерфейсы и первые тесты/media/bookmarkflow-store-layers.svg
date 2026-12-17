@@ -55,11 +55,13 @@
   <!-- Center: Store interface -->
   <rect x="350" y="110" width="300" height="200" rx="6" class="box-warm"/>
   <text x="500" y="142" text-anchor="middle" class="mono-orange">type Store interface</text>
-  <rect x="372" y="160" width="256" height="128" class="box"/>
-  <text x="388" y="188" class="mono">Add(title, url) (Bookmark, err)</text>
-  <text x="388" y="216" class="mono">List() ([]Bookmark, error)</text>
-  <text x="388" y="244" class="mono">Search(query) ([]Bookmark, err)</text>
-  <text x="388" y="272" class="mono">Delete(id int) error</text>
+  <rect x="366" y="154" width="268" height="142" class="box"/>
+  <text x="378" y="174" class="mono-sm">Create(b Bookmark) (Bookmark, error)</text>
+  <text x="378" y="196" class="mono-sm">Get(id int) (Bookmark, error)</text>
+  <text x="378" y="218" class="mono-sm">List() ([]Bookmark, error)</text>
+  <text x="378" y="240" class="mono-sm">Update(b Bookmark) (Bookmark, error)</text>
+  <text x="378" y="262" class="mono-sm">Delete(id int) error</text>
+  <text x="378" y="284" class="mono-sm">Search(q string) ([]Bookmark, error)</text>
 
   <!-- Right: Two implementations -->
   <rect x="720" y="96" width="282" height="104" rx="6" class="box-accent"/>
@@ -77,6 +79,6 @@
 
   <!-- Bottom -->
   <rect x="38" y="340" width="964" height="52" rx="6" class="box-dark"/>
-  <text x="520" y="371" text-anchor="middle" class="mono-bold">Один контрактный тест runStoreTests(t, store) проверяет обе реализации — одинаковое поведение гарантировано.</text>
+  <text x="520" y="371" text-anchor="middle" class="mono-bold">Один контрактный тест runStoreContract(t, store) проверяет обе реализации — одинаковое поведение гарантировано.</text>
 
 </svg>

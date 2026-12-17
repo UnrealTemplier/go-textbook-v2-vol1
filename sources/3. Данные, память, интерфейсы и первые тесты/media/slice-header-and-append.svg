@@ -39,7 +39,7 @@
   <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
   <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
   <text x="38" y="42" class="h1">ЗАГОЛОВОК СЛАЙСА (PTR, LEN, CAP) И ПЕРЕЕЗД МАССИВА ПРИ APPEND</text>
-  <text x="38" y="63" class="sub">Пока len &lt; cap, append пишет в запас старого массива; при len == cap создаётся новый массив в 2× больше</text>
+  <text x="38" y="63" class="sub">Пока len &lt; cap, append пишет в запас старого массива; при len == cap создаётся новый массив (для малых слайсов — в 2× больше)</text>
 
   <!-- Top: Before append (len=2, cap=4) -->
   <rect x="38" y="92" width="964" height="175" rx="6" class="box"/>

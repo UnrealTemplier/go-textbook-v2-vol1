@@ -96,8 +96,8 @@
 
   <rect x="802" y="448" width="318" height="92" class="box-warm"/>
   <text x="961" y="476" text-anchor="middle" class="mono-orange">Инвертированный TagIndex</text>
-  <text x="961" y="502" text-anchor="middle" class="mono-bold">O(1) по тегу · O(k₁+k₂) пересечение</text>
-  <text x="961" y="524" text-anchor="middle" class="label">Мгновенная фильтрация без аллокаций</text>
+  <text x="961" y="502" text-anchor="middle" class="mono-bold">O(1) доступ к тегу · O(k₁+k₂) пересечение</text>
+  <text x="961" y="524" text-anchor="middle" class="label">Быстрая фильтрация без полного перебора</text>
 
   <!-- Title Banner & Engineering Stamp -->
   <rect x="31" y="31" width="1138" height="68" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>

@@ -79,12 +79,12 @@
   <text x="494" y="300" text-anchor="middle" class="label">ключи &lt; 30</text>
 
   <rect x="602" y="254" width="180" height="58" class="box-warm"/>
-  <text x="692" y="280" text-anchor="middle" class="mono-orange">Лист 2: [40|50|60]</text>
-  <text x="692" y="300" text-anchor="middle" class="label">диапазон 30..70</text>
+  <text x="692" y="280" text-anchor="middle" class="mono-orange">Лист 2: [30|40|50]</text>
+  <text x="692" y="300" text-anchor="middle" class="label">30 ≤ ключи &lt; 70</text>
 
   <rect x="800" y="254" width="180" height="58" class="box"/>
-  <text x="890" y="280" text-anchor="middle" class="mono-bold">Лист 3: [80 | 90]</text>
-  <text x="890" y="300" text-anchor="middle" class="label">ключи &gt; 70</text>
+  <text x="890" y="280" text-anchor="middle" class="mono-bold">Лист 3: [70|80|90]</text>
+  <text x="890" y="300" text-anchor="middle" class="label">ключи ≥ 70</text>
 
   <!-- Linked list pointers between leaves (B+ Tree) -->
   <line x1="584" y1="283" x2="600" y2="283" class="line-orange" marker-end="url(#arrowOrange)"/>

@@ -43,7 +43,7 @@
 
   <!-- Left: Ring buffer array wrapped around -->
   <rect x="38" y="92" width="580" height="336" rx="6" class="box"/>
-  <text x="328" y="120" text-anchor="middle" class="mono-blue">КОЛЬЦЕВОЙ БУФЕР (CAP = 8, SIZE = 4): HEAD = 5, TAIL = 1</text>
+  <text x="328" y="120" text-anchor="middle" class="mono-blue">КОЛЬЦЕВОЙ БУФЕР (CAP = 8, COUNT = 4): HEAD = 5, TAIL = 1</text>
 
   <g transform="translate(62, 165)">
     <text x="30" y="-12" text-anchor="middle" class="mono-sm">[0]</text><rect x="0" y="0" width="60" height="66" class="box-accent"/><text x="30" y="38" text-anchor="middle" class="mono-bold">D</text>
@@ -61,8 +61,8 @@
   </g>
 
   <rect x="62" y="302" width="532" height="104" class="box-dark"/>
-  <text x="80" y="330" class="mono-bold">Push(x): buf[tail] = x;  tail = (tail + 1) % len(buf);  size++</text>
-  <text x="80" y="358" class="mono-bold">Pop():   v := buf[head]; buf[head] = zero; head = (head+1)%cap</text>
+  <text x="80" y="330" class="mono-sm">Enqueue: buf[tail]=x; tail=(tail+1)%len(buf); count++</text>
+  <text x="80" y="358" class="mono-sm">Dequeue: v:=buf[head]; buf[head]=zero; head=(head+1)%len(buf); count--</text>
   <text x="80" y="386" class="label">Обнуление слота важно для указателей, чтобы сборщик мусора освободил объект.</text>
 
   <!-- Right: Naive q[1:] leak -->
@@ -77,7 +77,7 @@
   <rect x="662" y="256" width="316" height="148" class="box"/>
   <text x="820" y="284" text-anchor="middle" class="mono-bold">Два последствия:</text>
   <text x="680" y="314" class="mono">1. Память «мёртвых» слотов слева</text>
-  <text x="680" y="336" class="mono">   никогда не возвращается.</text>
+  <text x="680" y="336" class="mono">   удерживается до переаллокации.</text>
   <text x="680" y="366" class="mono">2. cap уменьшается и постоянно</text>
   <text x="680" y="388" class="mono">   вызывает новые аллокации.</text>
 

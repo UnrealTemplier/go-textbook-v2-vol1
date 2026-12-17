@@ -46,12 +46,12 @@
   <text x="248" y="126" text-anchor="middle" class="mono-bold">ЭТАП 1: BUILDER (golang:1.24-alpine · ~250 МБ)</text>
 
   <rect x="62" y="146" width="372" height="54" class="box"/>
-  <text x="248" y="170" text-anchor="middle" class="mono">COPY go.mod ./  &amp;&amp;  COPY . .</text>
+  <text x="248" y="170" text-anchor="middle" class="mono">COPY go.mod ./  ·  COPY final ./final</text>
   <text x="248" y="190" text-anchor="middle" class="label">Исходники проекта и компилятор Go</text>
 
   <rect x="62" y="216" width="372" height="72" class="box-accent"/>
-  <text x="248" y="242" text-anchor="middle" class="mono-blue">RUN CGO_ENABLED=0 GOOS=linux \</text>
-  <text x="248" y="266" text-anchor="middle" class="mono-bold">go build -o /out/bookmarkflow ./cmd/bookmarkflow</text>
+  <text x="248" y="242" text-anchor="middle" class="mono-sm">CGO_ENABLED=0 GOOS=linux go build -trimpath</text>
+  <text x="248" y="266" text-anchor="middle" class="mono-sm">-ldflags="-s -w" -o /out/bookmarkflow ./final/cmd/bookmarkflow</text>
 
   <rect x="62" y="304" width="372" height="78" class="box-warm"/>
   <text x="248" y="334" text-anchor="middle" class="mono-orange">Всё лишнее отбрасывается!</text>
@@ -60,19 +60,19 @@
   <!-- Copy arrow -->
   <line x1="458" y1="252" x2="578" y2="252" class="line-blue" marker-end="url(#arrowBlue)"/>
   <text x="518" y="236" text-anchor="middle" class="mono-blue">COPY --from=builder</text>
-  <text x="518" y="274" text-anchor="middle" class="mono-sm">1 файл (~9 МБ)</text>
+  <text x="518" y="274" text-anchor="middle" class="mono-sm">1 файл (~7 МБ)</text>
 
   <!-- Stage 2: Runtime -->
   <rect x="582" y="96" width="420" height="310" rx="6" class="box-accent"/>
-  <text x="792" y="126" text-anchor="middle" class="mono-blue">ЭТАП 2: FINAL (distroless/static:nonroot · ~12 МБ)</text>
+  <text x="792" y="126" text-anchor="middle" class="mono-blue">ЭТАП 2: FINAL (distroless/static:nonroot · ~9 МБ)</text>
 
   <rect x="606" y="146" width="372" height="76" class="box"/>
-  <text x="792" y="176" text-anchor="middle" class="mono-bold">/usr/local/bin/bookmarkflow</text>
+  <text x="792" y="176" text-anchor="middle" class="mono-bold">/app/bookmarkflow</text>
   <text x="792" y="202" text-anchor="middle" class="label">Единый автономный статический ELF-файл</text>
 
   <rect x="606" y="238" width="372" height="72" class="box-dark"/>
   <text x="792" y="264" text-anchor="middle" class="mono">USER nonroot:nonroot · EXPOSE 8080</text>
-  <text x="792" y="288" text-anchor="middle" class="mono">ENTRYPOINT ["/usr/local/bin/bookmarkflow"]</text>
+  <text x="792" y="288" text-anchor="middle" class="mono">ENTRYPOINT ["/app/bookmarkflow"]</text>
 
   <rect x="606" y="326" width="372" height="56" class="box"/>
   <text x="792" y="352" text-anchor="middle" class="mono-blue">Нет bash/sh, пакетного менеджера и компилятора</text>

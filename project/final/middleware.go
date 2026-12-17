@@ -49,11 +49,28 @@ func RequestIDMiddleware() Middleware {
 type statusRecorder struct {
 	http.ResponseWriter
 	status int
+	wrote  bool
 }
 
 func (sr *statusRecorder) WriteHeader(code int) {
+	if sr.wrote {
+		return
+	}
 	sr.status = code
+	sr.wrote = true
 	sr.ResponseWriter.WriteHeader(code)
+}
+
+func (sr *statusRecorder) Write(b []byte) (int, error) {
+	if !sr.wrote {
+		sr.status = http.StatusOK
+		sr.wrote = true
+	}
+	return sr.ResponseWriter.Write(b)
+}
+
+func (sr *statusRecorder) Unwrap() http.ResponseWriter {
+	return sr.ResponseWriter
 }
 
 // LoggingMiddleware пишет структурированный лог по завершении каждого HTTP-запроса.
@@ -80,6 +97,9 @@ func RecoverMiddleware(logger *slog.Logger) Middleware {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			defer func() {
 				if rec := recover(); rec != nil {
+					if rec == http.ErrAbortHandler {
+						panic(rec)
+					}
 					logger.Error("panic recovered",
 						slog.String("request_id", RequestIDFromContext(r.Context())),
 						slog.Any("panic", rec),

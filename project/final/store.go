@@ -72,7 +72,7 @@ func ValidateInput(title, rawURL string, tags []string) (string, string, []strin
 
 	cleanURL := strings.TrimSpace(rawURL)
 	parsed, err := url.Parse(cleanURL)
-	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" {
+	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Hostname() == "" {
 		return "", "", nil, fmt.Errorf("%w: укажите корректный http(s) URL", ErrValidation)
 	}
 
@@ -81,10 +81,15 @@ func ValidateInput(title, rawURL string, tags []string) (string, string, []strin
 }
 
 func normalizeTags(tags []string) []string {
+	seen := make(map[string]struct{}, len(tags))
 	var out []string
 	for _, raw := range tags {
 		tag := strings.ToLower(strings.TrimSpace(raw))
-		if tag != "" && !slices.Contains(out, tag) {
+		if tag == "" {
+			continue
+		}
+		if _, exists := seen[tag]; !exists {
+			seen[tag] = struct{}{}
 			out = append(out, tag)
 		}
 	}

@@ -55,8 +55,8 @@
   <text x="178" y="240" class="mono-blue">4. http.ServeMux Go 1.22+ (сопоставляет "GET /api/v1/bookmarks/{id}" → Handler)</text>
 
   <rect x="238" y="256" width="564" height="90" rx="8" class="box"/>
-  <text x="520" y="288" text-anchor="middle" class="mono-bold">5. Бизнес-обработчик (BookmarksHandler)</text>
-  <text x="520" y="314" text-anchor="middle" class="mono">r.PathValue("id") → Service → Store → writeJSON(w, 200, data)</text>
+  <text x="520" y="288" text-anchor="middle" class="mono-bold">5. Бизнес-обработчик (*Server)</text>
+  <text x="520" y="314" text-anchor="middle" class="mono">r.PathValue("id") → Store → writeJSON(w, 200, data)</text>
   <text x="520" y="334" text-anchor="middle" class="label">Если паники не было — статус 200 фиксируется в statusRecorder на обратном пути</text>
 
   <!-- Request IN / Response OUT arrows -->
@@ -64,6 +64,6 @@
   <text x="125" y="286" text-anchor="middle" class="mono-blue">Запрос ──▶</text>
 
   <line x1="806" y1="305" x2="1018" y2="305" class="line-orange" marker-end="url(#arrowOrange)"/>
-  <text x="915" y="294" text-anchor="middle" class="mono-orange">◀── Ответ</text>
+  <text x="915" y="294" text-anchor="middle" class="mono-orange">Ответ ──▶</text>
 
 </svg>

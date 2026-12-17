@@ -99,7 +99,7 @@ func (c *LinkChecker) checkOne(ctx context.Context, bm Bookmark) CheckResult {
 			Error:      err.Error(),
 		}
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	return CheckResult{
 		BookmarkID: bm.ID,

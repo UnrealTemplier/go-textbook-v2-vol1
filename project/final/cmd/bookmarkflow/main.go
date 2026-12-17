@@ -44,16 +44,21 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
+	errCh := make(chan error, 1)
 	go func() {
 		logger.Info("сервис BookmarkFlow запущен", slog.String("addr", cfg.Addr), slog.String("data", cfg.DataFile))
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-			logger.Error("ошибка HTTP-сервера", slog.Any("error", err))
-			stop()
+			errCh <- err
 		}
 	}()
 
-	<-ctx.Done()
-	logger.Info("получен сигнал остановки, выполняем Graceful Shutdown")
+	select {
+	case err := <-errCh:
+		logger.Error("ошибка HTTP-сервера", slog.Any("error", err))
+		os.Exit(1)
+	case <-ctx.Done():
+		logger.Info("получен сигнал остановки, выполняем Graceful Shutdown")
+	}
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), cfg.ShutdownTimeout)
 	defer cancel()

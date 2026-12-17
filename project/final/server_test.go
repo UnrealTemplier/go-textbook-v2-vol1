@@ -3,11 +3,14 @@ package bookmarkflow
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -218,4 +221,82 @@ func TestRecoverMiddleware(t *testing.T) {
 	if !bytes.Contains(rec.Body.Bytes(), []byte("внутренняя ошибка сервера")) {
 		t.Fatalf("unexpected recover body: %s", rec.Body.String())
 	}
+}
+
+func TestRecoverMiddlewarePropagatesErrAbortHandler(t *testing.T) {
+	h := RecoverMiddleware(slog.New(slog.DiscardHandler))(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		panic(http.ErrAbortHandler)
+	}))
+
+	defer func() {
+		rec := recover()
+		if rec != http.ErrAbortHandler {
+			t.Fatalf("recover() = %v, want http.ErrAbortHandler", rec)
+		}
+	}()
+
+	h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "/abort", nil))
+}
+
+func TestStatusRecorderUnwrapSupportsResponseController(t *testing.T) {
+	h := LoggingMiddleware(slog.New(slog.DiscardHandler))(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if err := http.NewResponseController(w).Flush(); err != nil {
+			t.Fatalf("ResponseController.Flush() failed: %v", err)
+		}
+		w.WriteHeader(http.StatusOK)
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/flush", nil))
+	if !rec.Flushed {
+		t.Fatal("expected underlying ResponseRecorder to be flushed")
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+}
+
+func TestConcurrentCreateAndList(t *testing.T) {
+	store, err := OpenFileStore(filepath.Join(t.TempDir(), "race.json"))
+	if err != nil {
+		t.Fatalf("OpenFileStore failed: %v", err)
+	}
+	srv := NewServer(store, nil, slog.New(slog.DiscardHandler))
+	apiSrv := httptest.NewServer(srv)
+	defer apiSrv.Close()
+
+	client := apiSrv.Client()
+	var wg sync.WaitGroup
+	for g := range 10 {
+		wg.Add(1)
+		go func(workerID int) {
+			defer wg.Done()
+			for i := range 5 {
+				body := fmt.Sprintf(`{"title":"Item %d-%d","url":"https://go.dev"}`, workerID, i)
+				resp, err := client.Post(apiSrv.URL+"/api/v1/bookmarks", "application/json", strings.NewReader(body))
+				if err != nil {
+					t.Errorf("POST failed: %v", err)
+					return
+				}
+				_, _ = io.Copy(io.Discard, resp.Body)
+				_ = resp.Body.Close()
+				if resp.StatusCode != http.StatusCreated {
+					t.Errorf("POST status = %d, want 201", resp.StatusCode)
+				}
+
+				listResp, err := client.Get(apiSrv.URL + "/api/v1/bookmarks")
+				if err != nil {
+					t.Errorf("GET failed: %v", err)
+					return
+				}
+				_, _ = io.Copy(io.Discard, listResp.Body)
+				_ = listResp.Body.Close()
+				if listResp.StatusCode != http.StatusOK {
+					t.Errorf("GET status = %d, want 200", listResp.StatusCode)
+				}
+			}
+		}(g)
+	}
+	wg.Wait()
 }

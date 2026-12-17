@@ -176,6 +176,11 @@ func decodeJSONBody(w http.ResponseWriter, r *http.Request, dst any) bool {
 		return false
 	}
 	if err := dec.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
+		var maxErr *http.MaxBytesError
+		if errors.As(err, &maxErr) {
+			writeJSONError(w, http.StatusRequestEntityTooLarge, "размер тела запроса превышает 1 МиБ")
+			return false
+		}
 		writeJSONError(w, http.StatusBadRequest, "тело запроса должно содержать ровно один JSON-объект")
 		return false
 	}

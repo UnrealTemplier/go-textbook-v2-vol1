@@ -88,6 +88,6 @@
   <!-- Bottom rule -->
   <rect x="38" y="382" width="964" height="66" rx="6" class="box-warm"/>
   <text x="58" y="410" class="mono-orange">ВАЖНО: ВРЕМЕННЫЙ ФАЙЛ СОЗДАЁТСЯ В ТОМ ЖЕ КАТАЛОГЕ (os.CreateTemp(dir, ...))</text>
-  <text x="58" y="434" class="sub">Перемещение между разными файловыми системами (например, из /tmp в /var) не атомарно — ядро скопирует байты по одному.</text>
+  <text x="58" y="434" class="sub">Перемещение между разными файловыми системами (например, из /tmp в /var) невозможно: ядро вернёт ошибку EXDEV (invalid cross-device link), не копируя данные.</text>
 
 </svg>

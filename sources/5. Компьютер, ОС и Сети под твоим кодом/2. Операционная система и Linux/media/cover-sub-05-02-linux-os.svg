@@ -54,7 +54,7 @@
   <text x="235" y="288" text-anchor="middle" class="label">Изолировано MMU от чужих процессов</text>
 
   <rect x="420" y="178" width="340" height="135" class="box-accent"/>
-  <text x="590" y="204" text-anchor="middle" class="mono-blue">Таблица файловых дескрипторов (FD)</text>
+  <text x="590" y="204" text-anchor="middle" class="mono-blue">Дескрипторы процесса (ссылки в таблицу ядра)</text>
   <text x="445" y="234" class="mono">FD 0 → stdin   (поток ввода)</text>
   <text x="445" y="258" class="mono">FD 1 → stdout  (конвейер | pipe)</text>
   <text x="445" y="282" class="mono">FD 2 → stderr  (логи и ошибки)</text>

@@ -39,7 +39,7 @@
   <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
   <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
   <text x="38" y="42" class="h1">ВЫРАВНИВАНИЕ ПОЛЕЙ СТРУКТУРЫ GO: BADLAYOUT (24 Б) → GOODLAYOUT (16 Б)</text>
-  <text x="38" y="63" class="sub">Компилятор выравнивает поля по адресам, кратным их размеру, чтобы CPU не читал одно число за два обращения</text>
+  <text x="38" y="63" class="sub">Компилятор выравнивает поля по адресам, кратным их выравниванию, чтобы CPU не читал одно число за два обращения</text>
 
   <!-- Top: BadLayout (24 bytes) -->
   <rect x="38" y="92" width="964" height="162" rx="6" class="box-warm"/>

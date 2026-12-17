@@ -43,40 +43,36 @@
 
   <!-- Top: []Bookmark -->
   <rect x="38" y="92" width="964" height="168" rx="6" class="box-accent"/>
-  <text x="58" y="120" class="mono-blue">1. ПЛОТНЫЙ СЛАЙС []Item (ПО 16 БАЙТОВ): ОДНА КЭШ-ЛИНИЯ (64 Б) ПРИНОСИТ 4 ЭЛЕМЕНТА СРАЗУ</text>
+  <text x="58" y="120" class="mono-blue">1. ПЛОТНЫЙ СЛАЙС []Bookmark (ПО 32 БАЙТА): ОДНА КЭШ-ЛИНИЯ (64 Б) ПРИНОСИТ 2 ЭЛЕМЕНТА СРАЗУ</text>
 
   <g transform="translate(58, 138)">
-    <rect x="0" y="0" width="220" height="72" class="box"/>
-    <text x="110" y="28" text-anchor="middle" class="mono-bold">Item[0] (16 Б)</text>
-    <text x="110" y="54" text-anchor="middle" class="mono-orange">1 промах RAM (~100 нс)</text>
+    <rect x="0" y="0" width="448" height="72" class="box"/>
+    <text x="224" y="28" text-anchor="middle" class="mono-bold">Bookmark[0] (32 Б)</text>
+    <text x="224" y="54" text-anchor="middle" class="mono-orange">1 промах RAM (~100 нс)</text>
 
-    <rect x="228" y="0" width="220" height="72" class="box"/>
-    <text x="338" y="28" text-anchor="middle" class="mono-bold">Item[1] (16 Б)</text>
-    <text x="338" y="54" text-anchor="middle" class="mono-blue">Попадание L1 (~1 нс)</text>
-
-    <rect x="456" y="0" width="220" height="72" class="box"/>
-    <text x="566" y="28" text-anchor="middle" class="mono-bold">Item[2] (16 Б)</text>
-    <text x="566" y="54" text-anchor="middle" class="mono-blue">Попадание L1 (~1 нс)</text>
-
-    <rect x="684" y="0" width="220" height="72" class="box"/>
-    <text x="794" y="28" text-anchor="middle" class="mono-bold">Item[3] (16 Б)</text>
-    <text x="794" y="54" text-anchor="middle" class="mono-blue">Попадание L1 (~1 нс)</text>
+    <rect x="456" y="0" width="448" height="72" class="box"/>
+    <text x="680" y="28" text-anchor="middle" class="mono-bold">Bookmark[1] (32 Б)</text>
+    <text x="680" y="54" text-anchor="middle" class="mono-blue">Попадание L1 (~1 нс) — уже в кэш-линии</text>
   </g>
   <text x="58" y="238" class="label">Плюс аппаратный предвыборщик (prefetcher) угадывает линейное чтение и заранее подтягивает следующие кэш-линии.</text>
 
   <!-- Bottom: []*Bookmark -->
   <rect x="38" y="278" width="964" height="170" rx="6" class="box-warm"/>
-  <text x="58" y="306" class="mono-orange">2. СЛАЙС УКАЗАТЕЛЕЙ []*Item: КАЖДЫЙ УКАЗАТЕЛЬ ВЕДЁТ В СЛУЧАЙНОЕ МЕСТО КУЧИ</text>
+  <text x="58" y="306" class="mono-orange">2. СЛАЙС УКАЗАТЕЛЕЙ []*Bookmark: КАЖДЫЙ УКАЗАТЕЛЬ ВЕДЁТ В СЛУЧАЙНОЕ МЕСТО КУЧИ</text>
 
-  <rect x="58" y="326" width="140" height="62" class="box"/><text x="128" y="362" text-anchor="middle" class="mono">ptr[0] ──▶</text>
-  <rect x="210" y="326" width="140" height="62" class="box"/><text x="280" y="362" text-anchor="middle" class="mono">ptr[1] ──▶</text>
-  <rect x="362" y="326" width="140" height="62" class="box"/><text x="432" y="362" text-anchor="middle" class="mono">ptr[2] ──▶</text>
+  <rect x="58" y="326" width="120" height="54" class="box"/><text x="118" y="358" text-anchor="middle" class="mono">ptr[0]</text>
+  <rect x="198" y="326" width="120" height="54" class="box"/><text x="258" y="358" text-anchor="middle" class="mono">ptr[1]</text>
+  <rect x="338" y="326" width="120" height="54" class="box"/><text x="398" y="358" text-anchor="middle" class="mono">ptr[2]</text>
 
-  <rect x="560" y="318" width="130" height="50" class="box-dark"/><text x="625" y="348" text-anchor="middle" class="mono-sm">0xc00018a0</text>
-  <rect x="715" y="318" width="130" height="50" class="box-dark"/><text x="780" y="348" text-anchor="middle" class="mono-sm">0xc0094400</text>
-  <rect x="865" y="318" width="120" height="50" class="box-dark"/><text x="925" y="348" text-anchor="middle" class="mono-sm">0xc00310c0</text>
+  <rect x="550" y="322" width="135" height="48" class="box-dark"/><text x="617" y="351" text-anchor="middle" class="mono-sm">0xc00018a0</text>
+  <rect x="705" y="322" width="135" height="48" class="box-dark"/><text x="772" y="351" text-anchor="middle" class="mono-sm">0xc0094400</text>
+  <rect x="860" y="322" width="125" height="48" class="box-dark"/><text x="922" y="351" text-anchor="middle" class="mono-sm">0xc00310c0</text>
 
-  <text x="560" y="400" class="mono-orange">Три разных кэш-линии = 3 промаха в RAM (3 × 100 нс)!</text>
-  <text x="58" y="428" class="label">Дополнительная цена: лишние 8 Б на каждый указатель и лишняя работа для сборщика мусора.</text>
+  <line x1="118" y1="380" x2="617" y2="372" class="line-orange" marker-end="url(#arrowOrange)"/>
+  <line x1="258" y1="380" x2="772" y2="372" class="line-orange" marker-end="url(#arrowOrange)"/>
+  <line x1="398" y1="380" x2="922" y2="372" class="line-orange" marker-end="url(#arrowOrange)"/>
+
+  <text x="550" y="405" class="mono-orange">Три разных кэш-линии = 3 промаха в RAM (3 × 100 нс)</text>
+  <text x="58" y="432" class="label">Дополнительная цена: лишние 8 Б на каждый указатель и лишняя работа для сборщика мусора.</text>
 
 </svg>

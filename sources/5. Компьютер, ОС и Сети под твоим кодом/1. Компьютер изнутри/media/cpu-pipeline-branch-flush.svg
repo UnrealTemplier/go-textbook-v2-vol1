@@ -44,7 +44,13 @@
   <!-- Top: Ideal pipeline -->
   <rect x="38" y="92" width="964" height="170" rx="6" class="box"/>
   <text x="58" y="120" class="mono-blue">1. ИДЕАЛЬНЫЙ ПОТОК (ИЛИ ВЕРНЫЙ ПРОГНОЗ ВЕТВЛЕНИЯ): 1 ИНСТРУКЦИЯ КАЖДЫЙ ТАКТ</text>
-  <text x="175" y="146" class="mono-sm">Такт 1      Такт 2      Такт 3      Такт 4      Такт 5      Такт 6      Такт 7</text>
+  <text x="204" y="146" text-anchor="middle" class="mono-sm">Такт 1</text>
+  <text x="276" y="146" text-anchor="middle" class="mono-sm">Такт 2</text>
+  <text x="348" y="146" text-anchor="middle" class="mono-sm">Такт 3</text>
+  <text x="420" y="146" text-anchor="middle" class="mono-sm">Такт 4</text>
+  <text x="492" y="146" text-anchor="middle" class="mono-sm">Такт 5</text>
+  <text x="564" y="146" text-anchor="middle" class="mono-sm">Такт 6</text>
+  <text x="636" y="146" text-anchor="middle" class="mono-sm">Такт 7</text>
 
   <text x="58" y="176" class="mono-bold">Инстр. 1</text>
   <rect x="170" y="156" width="68" height="26" class="box-accent"/><text x="204" y="174" text-anchor="middle" class="mono-sm">F</text>
@@ -75,7 +81,8 @@
   <text x="58" y="348" class="mono-bold">if v &gt;= 128</text>
   <rect x="170" y="328" width="68" height="26" class="box"/><text x="204" y="346" text-anchor="middle" class="mono-sm">F</text>
   <rect x="242" y="328" width="68" height="26" class="box"/><text x="276" y="346" text-anchor="middle" class="mono-sm">D</text>
-  <rect x="314" y="328" width="110" height="26" class="box-warm"/><text x="369" y="346" text-anchor="middle" class="mono-orange">E (промах!)</text>
+  <rect x="314" y="328" width="68" height="26" class="box-warm"/><text x="348" y="346" text-anchor="middle" class="mono-orange">E (✕)</text>
+  <text x="396" y="346" class="mono-orange">← промах предсказателя на этапе E</text>
 
   <text x="58" y="382" class="mono-orange">Ложная ветка</text>
   <rect x="242" y="362" width="68" height="26" class="box-warm"/><text x="276" y="380" text-anchor="middle" class="mono-orange">F (✕)</text>
@@ -83,10 +90,10 @@
   <text x="396" y="380" class="mono-orange">← сброс конвейера (15–20 тактов в реальном CPU)</text>
 
   <text x="58" y="416" class="mono-blue">Верная ветка</text>
-  <rect x="432" y="396" width="68" height="26" class="box-accent"/><text x="466" y="414" text-anchor="middle" class="mono-blue">F</text>
-  <rect x="504" y="396" width="68" height="26" class="box-accent"/><text x="538" y="414" text-anchor="middle" class="mono-blue">D</text>
-  <rect x="576" y="396" width="68" height="26" class="box-accent"/><text x="610" y="414" text-anchor="middle" class="mono-blue">E</text>
-  <rect x="648" y="396" width="68" height="26" class="box-accent"/><text x="682" y="414" text-anchor="middle" class="mono-blue">W</text>
-  <text x="732" y="414" class="label">Перезапуск с нового адреса</text>
+  <rect x="386" y="396" width="68" height="26" class="box-accent"/><text x="420" y="414" text-anchor="middle" class="mono-blue">F</text>
+  <rect x="458" y="396" width="68" height="26" class="box-accent"/><text x="492" y="414" text-anchor="middle" class="mono-blue">D</text>
+  <rect x="530" y="396" width="68" height="26" class="box-accent"/><text x="564" y="414" text-anchor="middle" class="mono-blue">E</text>
+  <rect x="602" y="396" width="68" height="26" class="box-accent"/><text x="636" y="414" text-anchor="middle" class="mono-blue">W</text>
+  <text x="686" y="414" class="label">Перезапуск с нового адреса (Такт 4)</text>
 
 </svg>

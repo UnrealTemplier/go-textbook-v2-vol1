@@ -69,7 +69,7 @@
   <rect x="537" y="264" width="465" height="146" rx="6" class="box-accent"/>
   <text x="557" y="292" class="mono-blue">ИНЖЕНЕРНЫЕ ПРАВИЛА В GO</text>
   <text x="557" y="322" class="mono-bold">1. Деньги и цены → int64 в копейках / центах</text>
-  <text x="557" y="350" class="mono">2. Физику/метрики → math.Abs(a-b) &lt; 1e-9</text>
+  <text x="557" y="350" class="mono">2. Физику/метрики → math.Abs(a-b) &lt;= eps</text>
   <text x="557" y="380" class="mono">3. Проверка на NaN → math.IsNaN(x) (NaN != NaN!)</text>
 
 </svg>

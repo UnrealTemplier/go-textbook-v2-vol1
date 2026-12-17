@@ -55,7 +55,7 @@ func (s *TCPServer) acceptLoop() {
 		s.wg.Add(1)
 		go func() {
 			defer s.wg.Done()
-			defer conn.Close()
+			defer func() { _ = conn.Close() }()
 			s.handleConn(conn)
 		}()
 	}

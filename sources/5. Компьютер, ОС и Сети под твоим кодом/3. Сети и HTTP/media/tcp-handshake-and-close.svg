@@ -62,7 +62,7 @@
 
   <!-- 2. Data stream -->
   <rect x="255" y="294" width="320" height="36" rx="4" class="box-dark"/>
-  <text x="415" y="317" text-anchor="middle" class="mono-blue">Поток байтов: GET /ping (seq=101, len=10) + ACK=111</text>
+  <text x="415" y="317" text-anchor="middle" class="mono-blue">Поток байтов: GET /ping\n (seq=101, len=10) + ACK=111</text>
 
   <!-- 3. Teardown -->
   <line x1="225" y1="352" x2="600" y2="374" class="line" marker-end="url(#arrow)"/>
@@ -72,7 +72,7 @@
   <text x="415" y="394" text-anchor="middle" class="mono">5. ACK + FIN (сервер закрыл запись)</text>
 
   <line x1="225" y1="432" x2="600" y2="452" class="line" marker-end="url(#arrow)"/>
-  <text x="415" y="434" text-anchor="middle" class="mono">6. ACK → TIME_WAIT (~60 с, защита от запоздалых сегментов)</text>
+  <text x="415" y="434" text-anchor="middle" class="mono">6. ACK (клиент → TIME_WAIT ~60 с, защита от запоздалых сегментов)</text>
 
   <!-- Side Notes -->
   <rect x="720" y="140" width="282" height="145" rx="6" class="box"/>
@@ -80,8 +80,7 @@
   <text x="738" y="196" class="mono">• Каждому байту дан номер Seq</text>
   <text x="738" y="222" class="mono">• Потеря → повторная отправка</text>
   <text x="738" y="248" class="mono">• Нет границ сообщений!</text>
-  <text x="738" y="270" class="label">Нужен разделитель (
- или длина)</text>
+  <text x="738" y="270" class="label">Нужен разделитель (\n или длина)</text>
 
   <rect x="720" y="302" width="282" height="148" rx="6" class="box-warm"/>
   <text x="861" y="330" text-anchor="middle" class="mono-orange">ПОЧЕМУ НУЖЕН TIME_WAIT</text>

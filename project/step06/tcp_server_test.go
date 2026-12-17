@@ -4,10 +4,31 @@ import (
 	"bufio"
 	"fmt"
 	"net"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 )
+
+func TestAtomicStoreRollbackOnFlushError(t *testing.T) {
+	dir := t.TempDir()
+	// OpenAtomicStore для несуществующего пути вернёт пустое хранилище;
+	// затем создаём файл-блокер вместо каталога, чтобы WriteFileAtomic вернул ошибку.
+	blocker := filepath.Join(dir, "blocker")
+	store, err := OpenAtomicStore(filepath.Join(blocker, "bookmarks.json"))
+	if err != nil {
+		t.Fatalf("OpenAtomicStore failed: %v", err)
+	}
+	if err := os.WriteFile(blocker, []byte("x"), 0o600); err != nil {
+		t.Fatalf("write blocker failed: %v", err)
+	}
+	if _, err := store.Add("Fail", "https://example.com"); err == nil {
+		t.Fatalf("expected Add to fail when parent path is a file")
+	}
+	if got := len(store.List()); got != 0 {
+		t.Fatalf("expected rollback of in-memory items, got %d", got)
+	}
+}
 
 func TestAtomicStoreAndTCPProtocol(t *testing.T) {
 	storePath := filepath.Join(t.TempDir(), "bookmarks.json")
@@ -42,7 +63,7 @@ func TestAtomicStoreAndTCPProtocol(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Dial failed: %v", err)
 	}
-	defer conn.Close()
+	defer func() { _ = conn.Close() }()
 
 	reader := bufio.NewReader(conn)
 	send := func(cmd string) string {

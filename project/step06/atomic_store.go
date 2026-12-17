@@ -94,6 +94,8 @@ func (s *AtomicStore) Add(title, rawURL string) (Bookmark, error) {
 	s.nextID++
 	s.items = append(s.items, bm)
 	if err := s.flushLocked(); err != nil {
+		s.items = s.items[:len(s.items)-1]
+		s.nextID--
 		return Bookmark{}, err
 	}
 	return bm, nil

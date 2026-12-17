@@ -44,10 +44,10 @@
   <!-- HTTP/1.1 -->
   <rect x="38" y="92" width="964" height="110" rx="6" class="box-warm"/>
   <text x="58" y="118" class="mono-orange">HTTP/1.1 (1 ЗАПРОС ЗА РАЗ НА 1 TCP-СОЕДИНЕНИЕ — БЛОКИРОВКА В ГОЛОВЕ ОЧЕРЕДИ)</text>
-  <rect x="58" y="134" width="220" height="44" class="box"/><text x="168" y="161" text-anchor="middle" class="mono">Запрос 1 (app.js) ──▶ Ответ 1</text>
-  <rect x="290" y="134" width="240" height="44" class="box"/><text x="410" y="161" text-anchor="middle" class="mono">Запрос 2 (style.css) ──▶ Ответ 2</text>
-  <rect x="542" y="134" width="220" height="44" class="box"/><text x="652" y="161" text-anchor="middle" class="mono">Запрос 3 (data) ──▶ Ответ 3</text>
-  <text x="782" y="161" class="label">Браузер открывает до 6 TCP</text>
+  <rect x="58" y="134" width="225" height="44" class="box"/><text x="170" y="160" text-anchor="middle" class="mono-sm">Запрос 1 (app.js) → Ответ 1</text>
+  <rect x="295" y="134" width="245" height="44" class="box"/><text x="417" y="160" text-anchor="middle" class="mono-sm">Запрос 2 (style.css) → Ответ 2</text>
+  <rect x="552" y="134" width="220" height="44" class="box"/><text x="662" y="160" text-anchor="middle" class="mono-sm">Запрос 3 (data) → Ответ 3</text>
+  <text x="786" y="160" class="label">Браузер открывает до 6 TCP</text>
 
   <!-- HTTP/2 -->
   <rect x="38" y="218" width="964" height="114" rx="6" class="box-accent"/>
@@ -63,8 +63,8 @@
   <!-- HTTP/3 -->
   <rect x="38" y="348" width="964" height="106" rx="6" class="box"/>
   <text x="58" y="374" class="mono-bold">HTTP/3 (QUIC ПОВЕРХ UDP + ВСТРОЕННЫЙ TLS 1.3): ПОТОКИ ПОЛНОСТЬЮ НЕЗАВИСИМЫ</text>
-  <rect x="58" y="390" width="280" height="44" class="box-accent"/><text x="198" y="417" text-anchor="middle" class="mono-blue">QUIC Stream 1 (идёт без задержки)</text>
-  <rect x="354" y="390" width="280" height="44" class="box-warm"/><text x="494" y="417" text-anchor="middle" class="mono-orange">QUIC Stream 3 (ждёт повтор пакета)</text>
+  <rect x="58" y="390" width="280" height="44" class="box-warm"/><text x="198" y="417" text-anchor="middle" class="mono-orange">QUIC Stream 0 (ждёт повтор пакета)</text>
+  <rect x="354" y="390" width="280" height="44" class="box-accent"/><text x="494" y="417" text-anchor="middle" class="mono-blue">QUIC Stream 4 (идёт без задержки)</text>
   <rect x="650" y="390" width="332" height="44" class="box-dark"/><text x="816" y="417" text-anchor="middle" class="mono">Быстрый старт (0-RTT / 1-RTT) на мобильных</text>
 
 </svg>
